@@ -203,15 +203,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initAppearance();
     initNavigationDrawer();
 
-    // ── CV button (desktop header) ────────────────────────
-    const cvBtn = document.getElementById('download-cv');
-    if (cvBtn) {
-        cvBtn.addEventListener('click', e => {
-            e.preventDefault();
-            showNotification('CV coming soon — contact me directly for my resume.', 'info');
-        });
-    }
-
     // ── Active nav link ───────────────────────────────────
     // Works from root AND from post/ subfolder (../blog.html → blog.html)
     let currentFile = location.pathname.split('/').pop() || 'index.html';
@@ -244,7 +235,7 @@ function runPageFeatures(page) {
         startTypingAnimation();
     }
     if (page === 'contact.html') initFormspree();
-    if (page === 'blog.html')    { initBlogFilters(); initNotifyForm(); }
+    if (page === 'blog.html')    { initBlogFilters(); }
     initScrollReveal();
     initSurveyForm();
     initScrollTop();
@@ -487,8 +478,7 @@ function initSurveyForm() {
             text: text
         };
 
-        const localData = localStorage.getItem('portfolio_reviews');
-        const localReviews = localData ? JSON.parse(localData) : [];
+        const localReviews = getLocalReviews();
         localReviews.push(newReview);
         localStorage.setItem('portfolio_reviews', JSON.stringify(localReviews));
 
@@ -580,25 +570,6 @@ function initBlogFilters() {
 }
 
 // =========================
-// BLOG NOTIFY
-// =========================
-function initNotifyForm() {
-    const btn   = document.getElementById('notify-btn');
-    const input = document.getElementById('notify-email');
-    if (!btn || !input || btn.dataset.bound) return;
-    btn.dataset.bound = '1';
-    btn.addEventListener('click', () => {
-        const email = input.value.trim();
-        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            showNotification('Please enter a valid email address.', 'error');
-            return;
-        }
-        showNotification('📬 I\'ll notify you when new posts go live.', 'success');
-        input.value = '';
-    });
-}
-
-// =========================
 // NOTIFICATION TOAST
 // =========================
 function showNotification(msg, type = 'success') {
@@ -638,13 +609,36 @@ const BASE_REVIEWS = [
     }
 ];
 
+function getLocalReviews() {
+    try {
+        const parsed = JSON.parse(localStorage.getItem('portfolio_reviews') || '[]');
+        if (!Array.isArray(parsed)) return [];
+
+        return parsed.filter(review => (
+            review &&
+            typeof review.name === 'string' &&
+            typeof review.role === 'string' &&
+            typeof review.text === 'string' &&
+            Number.isInteger(review.rating) &&
+            review.rating >= 1 &&
+            review.rating <= 5
+        )).slice(-50).map(review => ({
+            name: review.name.slice(0, 80),
+            role: review.role.slice(0, 80),
+            rating: review.rating,
+            text: review.text.slice(0, 500)
+        }));
+    } catch (_) {
+        return [];
+    }
+}
+
 function renderReviews() {
     const reviewsGrid = document.getElementById('reviews-grid');
     const surveyTestimonials = document.getElementById('survey-testimonials');
     if (!reviewsGrid && !surveyTestimonials) return;
 
-    const localData = localStorage.getItem('portfolio_reviews');
-    const localReviews = localData ? JSON.parse(localData) : [];
+    const localReviews = getLocalReviews();
     const allReviews = [...BASE_REVIEWS, ...localReviews];
 
     if (reviewsGrid) {
@@ -653,13 +647,23 @@ function renderReviews() {
             const stars = '⭐'.repeat(rev.rating);
             const card = document.createElement('div');
             card.className = 'review-card';
-            card.innerHTML = `
-                <span class="review-stars" aria-label="${rev.rating} stars">${stars}</span>
-                <p class="review-text">"${rev.text}"</p>
-                <div class="review-author">${rev.name}</div>
-                <div class="review-role">${rev.role}</div>
-                <span class="review-quote">”</span>
-            `;
+            const starsEl = document.createElement('span');
+            starsEl.className = 'review-stars';
+            starsEl.setAttribute('aria-label', `${rev.rating} stars`);
+            starsEl.textContent = stars;
+            const textEl = document.createElement('p');
+            textEl.className = 'review-text';
+            textEl.textContent = `"${rev.text}"`;
+            const authorEl = document.createElement('div');
+            authorEl.className = 'review-author';
+            authorEl.textContent = rev.name;
+            const roleEl = document.createElement('div');
+            roleEl.className = 'review-role';
+            roleEl.textContent = rev.role;
+            const quoteEl = document.createElement('span');
+            quoteEl.className = 'review-quote';
+            quoteEl.textContent = '”';
+            card.append(starsEl, textEl, authorEl, roleEl, quoteEl);
             reviewsGrid.appendChild(card);
         });
     }
@@ -669,10 +673,12 @@ function renderReviews() {
         allReviews.forEach(rev => {
             const card = document.createElement('div');
             card.className = 'testimonial-card';
-            card.innerHTML = `
-                <p>"${rev.text}"</p>
-                <span class="testimonial-author">— ${rev.name}, ${rev.role}</span>
-            `;
+            const textEl = document.createElement('p');
+            textEl.textContent = `"${rev.text}"`;
+            const authorEl = document.createElement('span');
+            authorEl.className = 'testimonial-author';
+            authorEl.textContent = `— ${rev.name}, ${rev.role}`;
+            card.append(textEl, authorEl);
             surveyTestimonials.appendChild(card);
         });
     }

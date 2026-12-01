@@ -41,7 +41,7 @@
         <div class="nav-right">
             <button id="theme-toggle" class="theme-toggle" aria-label="Toggle light and dark mode">🌙</button>
             <a href="contact.html" class="talk-btn">LET'S TALK</a>
-            <a href="#" class="btn-cv" id="download-cv">Download CV</a>
+            <a href="contact.html" class="btn-cv" id="download-cv">Request CV</a>
         </div>
     </nav>
 
@@ -56,16 +56,16 @@
 
         <!-- ===== SURVEY FORM ===== -->
         <div class="form-box">
-            <form id="survey-form" novalidate>
+            <form id="survey-form">
 
                 <div class="input-group">
                     <label for="fullname">Full Name *</label>
-                    <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required autocomplete="name" />
+                    <input type="text" id="fullname" name="fullname" maxlength="80" placeholder="Enter your full name" required autocomplete="name" />
                 </div>
 
                 <div class="input-group">
                     <label for="survey-email">Email Address (Optional)</label>
-                    <input type="email" id="survey-email" name="email" placeholder="So I can follow up if needed" autocomplete="email" />
+                    <input type="email" id="survey-email" name="email" maxlength="254" placeholder="So I can follow up if needed" autocomplete="email" />
                 </div>
 
                 <fieldset class="input-group">
@@ -104,17 +104,17 @@
 
                 <div class="input-group">
                     <label for="likes">What did you like most?</label>
-                    <textarea id="likes" name="likes" rows="3" placeholder="Tell me what impressed you..."></textarea>
+                    <textarea id="likes" name="likes" rows="3" maxlength="500" placeholder="Tell me what impressed you..."></textarea>
                 </div>
 
                 <div class="input-group">
                     <label for="improvements">What could be improved?</label>
-                    <textarea id="improvements" name="improvements" rows="3" placeholder="Your honest feedback helps me grow..."></textarea>
+                    <textarea id="improvements" name="improvements" rows="3" maxlength="500" placeholder="Your honest feedback helps me grow..."></textarea>
                 </div>
 
                 <div class="input-group">
                     <label for="comments">Additional Comments / Suggestions</label>
-                    <textarea id="comments" name="comments" rows="4" placeholder="Anything else you'd like to share?"></textarea>
+                    <textarea id="comments" name="comments" rows="4" maxlength="500" placeholder="Anything else you'd like to share?"></textarea>
                 </div>
 
                 <div class="input-group">
@@ -169,10 +169,7 @@
             </div>
             <div class="footer-newsletter">
                 <h4>Stay Updated</h4>
-                <form class="newsletter-form" onsubmit="event.preventDefault(); showNotification('Subscribed to newsletter!', 'success');">
-                    <input type="email" placeholder="Enter your email" required />
-                    <button type="submit">Subscribe</button>
-                </form>
+                <a href="contact.html" class="btn-secondary">Request Updates</a>
             </div>
         </div>
         <div class="footer-bottom">
