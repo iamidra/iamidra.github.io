@@ -223,7 +223,117 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollProgress();
     initSkillBars();
     initProjectFilters();
+    initProjectSlideshows();
 });
+
+// =========================
+// PROJECT IMAGE SLIDESHOWS
+// =========================
+function initProjectSlideshows() {
+    document.querySelectorAll('.project-slideshow').forEach((slideshow, slideshowIndex) => {
+        if (slideshow.dataset.slideshowBound) return;
+        slideshow.dataset.slideshowBound = '1';
+
+        const slides = Array.from(slideshow.querySelectorAll('.project-slide'));
+        if (slides.length < 2) return;
+
+        let currentIndex = 0;
+        let timer = null;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const nav = document.createElement('div');
+        nav.className = 'slideshow-nav';
+        nav.setAttribute('aria-label', 'Slideshow controls');
+
+        const previous = document.createElement('button');
+        previous.type = 'button';
+        previous.className = 'slideshow-arrow';
+        previous.setAttribute('aria-label', 'Previous screenshot');
+        previous.textContent = '‹';
+
+        const next = document.createElement('button');
+        next.type = 'button';
+        next.className = 'slideshow-arrow';
+        next.setAttribute('aria-label', 'Next screenshot');
+        next.textContent = '›';
+
+        nav.append(previous, next);
+        slideshow.appendChild(nav);
+
+        const dots = document.createElement('div');
+        dots.className = 'slideshow-dots';
+        dots.setAttribute('role', 'tablist');
+
+        slides.forEach((slide, index) => {
+            slide.setAttribute('role', 'group');
+            slide.setAttribute('aria-roledescription', 'slide');
+            slide.setAttribute('aria-label', `${index + 1} of ${slides.length}`);
+
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'slideshow-dot';
+            dot.setAttribute('role', 'tab');
+            dot.setAttribute('aria-label', `Show screenshot ${index + 1}`);
+            dot.addEventListener('click', () => showSlide(index));
+            dots.appendChild(dot);
+        });
+
+        slideshow.appendChild(dots);
+
+        function showSlide(index) {
+            currentIndex = (index + slides.length) % slides.length;
+            slides.forEach((slide, slideIndex) => {
+                slide.classList.toggle('active', slideIndex === currentIndex);
+                slide.setAttribute('aria-hidden', slideIndex === currentIndex ? 'false' : 'true');
+            });
+            dots.querySelectorAll('.slideshow-dot').forEach((dot, dotIndex) => {
+                dot.classList.toggle('active', dotIndex === currentIndex);
+                dot.setAttribute('aria-selected', dotIndex === currentIndex ? 'true' : 'false');
+            });
+        }
+
+        function stopAutoplay() {
+            if (timer) {
+                window.clearInterval(timer);
+                timer = null;
+            }
+        }
+
+        function startAutoplay() {
+            if (reduceMotion) return;
+            stopAutoplay();
+            timer = window.setInterval(() => showSlide(currentIndex + 1), 4500);
+        }
+
+        previous.addEventListener('click', () => {
+            showSlide(currentIndex - 1);
+            startAutoplay();
+        });
+
+        next.addEventListener('click', () => {
+            showSlide(currentIndex + 1);
+            startAutoplay();
+        });
+
+        slideshow.addEventListener('mouseenter', stopAutoplay);
+        slideshow.addEventListener('mouseleave', startAutoplay);
+        slideshow.addEventListener('focusin', stopAutoplay);
+        slideshow.addEventListener('focusout', startAutoplay);
+        slideshow.addEventListener('keydown', event => {
+            if (event.key === 'ArrowLeft') {
+                showSlide(currentIndex - 1);
+                startAutoplay();
+            }
+            if (event.key === 'ArrowRight') {
+                showSlide(currentIndex + 1);
+                startAutoplay();
+            }
+        });
+
+        showSlide(0);
+        startAutoplay();
+    });
+}
 
 // =========================
 // PAGE FEATURES

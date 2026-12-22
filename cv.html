@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV - Idra Mkumbanya</title>
+    <meta name="description" content="CV for Idra Mkumbanya, web developer and Computer Networks and Information Security student." />
+    <style>
+        :root {
+            --ink: #172033;
+            --muted: #5d6678;
+            --accent: #2563eb;
+            --line: #dbe2ec;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #eef2f7;
+            color: var(--ink);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.42;
+        }
+
+        .cv-toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px max(16px, calc((100% - 820px) / 2));
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .cv-toolbar a {
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .print-button,
+        .download-button {
+            border: 0;
+            border-radius: 6px;
+            padding: 9px 14px;
+            background: var(--accent);
+            color: #fff;
+            font: 700 14px Arial, Helvetica, sans-serif;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .cv {
+            width: min(820px, calc(100% - 32px));
+            margin: 24px auto;
+            padding: 48px 56px;
+            background: #fff;
+            box-shadow: 0 12px 40px rgba(23, 32, 51, 0.12);
+        }
+
+        header {
+            padding-bottom: 18px;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        h1 {
+            margin: 0 0 4px;
+            font-size: 34px;
+            letter-spacing: -1px;
+        }
+
+        .title {
+            margin: 0 0 12px;
+            color: var(--accent);
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 18px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .contact a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        section {
+            margin-top: 22px;
+        }
+
+        h2 {
+            margin: 0 0 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--line);
+            color: var(--accent);
+            font-size: 15px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            margin: 0;
+            font-size: 15px;
+        }
+
+        p {
+            margin: 6px 0;
+        }
+
+        .item {
+            margin-bottom: 13px;
+        }
+
+        .item-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .meta {
+            flex-shrink: 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        ul {
+            margin: 6px 0 0;
+            padding-left: 18px;
+        }
+
+        li {
+            margin: 3px 0;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 28px;
+        }
+
+        .skills p {
+            margin: 0;
+        }
+
+        @media (max-width: 600px) {
+            .cv {
+                width: 100%;
+                margin: 0;
+                padding: 32px 24px;
+                box-shadow: none;
+            }
+
+            .item-head {
+                display: block;
+            }
+
+            .skills {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 12mm;
+            }
+
+            body {
+                background: #fff;
+            }
+
+            .cv-toolbar {
+                display: none;
+            }
+
+            .cv {
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+            }
+
+            a {
+                color: inherit;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-toolbar">
+        <a href="index.html">← Back to portfolio</a>
+        <div>
+            <a class="download-button" href="Idra-Mkumbanya-CV.pdf" download>Download PDF</a>
+            <button class="print-button" type="button" onclick="window.print()">Print CV</button>
+        </div>
+    </div>
+
+    <main class="cv">
+        <header>
+            <h1>Idra Mkumbanya</h1>
+            <p class="title">Web Developer | Cybersecurity &amp; Networking Enthusiast</p>
+            <div class="contact">
+                <span>Dodoma, Tanzania</span>
+                <a href="mailto:mkumbanyasm@gmail.com">mkumbanyasm@gmail.com</a>
+                <a href="https://github.com/iamidra" target="_blank" rel="noopener noreferrer">github.com/iamidra</a>
+                <a href="https://linkedin.com/in/iamidra" target="_blank" rel="noopener noreferrer">linkedin.com/in/iamidra</a>
+            </div>
+        </header>
+
+        <section>
+            <h2>Professional Summary</h2>
+            <p>Computer Networks and Information Security Engineering student with practical experience building responsive web applications, PHP/MySQL systems, REST APIs, and secure digital experiences. Interested in web development, networking, Linux systems, and cybersecurity.</p>
+        </section>
+
+        <section>
+            <h2>Education</h2>
+            <div class="item">
+                <div class="item-head">
+                    <h3>B.Sc. Computer Networks and Information Security Engineering</h3>
+                    <span class="meta">2023 – Present</span>
+                </div>
+                <p>University of Dodoma, Tanzania</p>
+                <p>Relevant areas: network security, routing and switching, operating systems, databases, web development, and system security.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Technical Skills</h2>
+            <div class="skills">
+                <p><strong>Frontend:</strong> HTML5, CSS3, JavaScript, responsive design</p>
+                <p><strong>Backend:</strong> PHP, MySQL, REST APIs</p>
+                <p><strong>Security:</strong> OWASP principles, Linux hardening, CTF practices</p>
+                <p><strong>Infrastructure:</strong> Git, GitHub, Linux, networking, routing and switching</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Selected Projects</h2>
+
+            <div class="item">
+                <div class="item-head">
+                    <h3>UniPapers — Past Papers Platform</h3>
+                    <span class="meta">Full Stack</span>
+                </div>
+                <ul>
+                    <li>Built a platform for discovering and downloading university past examination papers.</li>
+                    <li>Implemented cascading filters, PDF uploads, and an admin approval workflow.</li>
+                    <li>Developed with PHP, MySQL, JavaScript, HTML, CSS, and REST APIs.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-head">
+                    <h3>Student Record Management System</h3>
+                    <span class="meta">Full Stack</span>
+                </div>
+                <ul>
+                    <li>Designed a platform for managing student records, grades, and administrative tasks.</li>
+                    <li>Used PHP and MySQL with secure authentication and data validation principles.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-head">
+                    <h3>ICT Support Ticketing System</h3>
+                    <span class="meta">Web Application</span>
+                </div>
+                <ul>
+                    <li>Created a system for recording, tracking, and resolving ICT support tickets.</li>
+                    <li>Built interactive interfaces with HTML, CSS, JavaScript, and API integration.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-head">
+                    <h3>Al Rant Restaurant Website</h3>
+                    <span class="meta">Client Project</span>
+                </div>
+                <ul>
+                    <li>Developed a responsive restaurant website with menu, contact, and reservation features.</li>
+                    <li>Implemented PHP and MySQL for dynamic content and reservation handling.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Certifications &amp; Learning</h2>
+            <ul>
+                <li>CompTIA Security+ — In Progress</li>
+                <li>Cisco CCNA — In Progress</li>
+                <li>TryHackMe — Active CTF and cybersecurity training</li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>
