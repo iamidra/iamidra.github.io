@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // PROJECT IMAGE SLIDESHOWS
 // =========================
 function initProjectSlideshows() {
-    document.querySelectorAll('.project-slideshow').forEach((slideshow, slideshowIndex) => {
+    document.querySelectorAll('.project-slideshow').forEach(slideshow => {
         if (slideshow.dataset.slideshowBound) return;
         slideshow.dataset.slideshowBound = '1';
 
@@ -300,9 +300,9 @@ function initProjectSlideshows() {
         }
 
         function startAutoplay() {
-            if (reduceMotion) return;
+            if (reduceMotion || document.hidden || slideshow.contains(document.activeElement)) return;
             stopAutoplay();
-            timer = window.setInterval(() => showSlide(currentIndex + 1), 4500);
+            timer = window.setInterval(() => showSlide(currentIndex + 1), 5000);
         }
 
         previous.addEventListener('click', () => {
@@ -315,10 +315,17 @@ function initProjectSlideshows() {
             startAutoplay();
         });
 
-        slideshow.addEventListener('mouseenter', stopAutoplay);
-        slideshow.addEventListener('mouseleave', startAutoplay);
         slideshow.addEventListener('focusin', stopAutoplay);
-        slideshow.addEventListener('focusout', startAutoplay);
+        slideshow.addEventListener('focusout', event => {
+            if (!slideshow.contains(event.relatedTarget)) startAutoplay();
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                stopAutoplay();
+            } else {
+                startAutoplay();
+            }
+        });
         slideshow.addEventListener('keydown', event => {
             if (event.key === 'ArrowLeft') {
                 showSlide(currentIndex - 1);
@@ -344,13 +351,34 @@ function runPageFeatures(page) {
         initProfileImage();
         startTypingAnimation();
     }
-    if (page === 'contact.html') initFormspree();
+    if (page === 'contact.html') {
+        initFormspree();
+        initProjectInquiry();
+    }
     if (page === 'blog.html')    { initBlogFilters(); }
     initScrollReveal();
     initSurveyForm();
     initScrollTop();
     renderReviews();
     initSpotlightGlow();
+}
+
+function initProjectInquiry() {
+    const message = document.getElementById('message');
+    if (!message || message.value.trim()) return;
+
+    const projectNames = {
+        'uni-papers': 'UniPapers',
+        'ict-support': 'ICT Support Ticketing System',
+        srms: 'Student Record Management System',
+        'karibu-trails': 'Karibu Trails',
+        'al-rant': 'Al Rant Restaurant',
+        portfolio: 'Personal Portfolio',
+    };
+    const projectName = projectNames[new URLSearchParams(window.location.search).get('project')];
+    if (projectName) {
+        message.value = `I would like to learn more about the ${projectName} project.`;
+    }
 }
 
 // =========================
@@ -509,8 +537,12 @@ function initProjectFilters() {
         if (btn.dataset.bound) return;
         btn.dataset.bound = '1';
         btn.addEventListener('click', () => {
-            filterBtns.forEach(b => b.classList.remove('active'));
+            filterBtns.forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-pressed', 'false');
+            });
             btn.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
             
             const filterValue = btn.getAttribute('data-filter');
             

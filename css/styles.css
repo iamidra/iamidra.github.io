@@ -1040,10 +1040,13 @@ header > *:nth-child(6) { animation-delay: 0.50s; }
     justify-content: center;
     align-items: center;
     opacity: 0;
+    pointer-events: none;
     transition: opacity 0.3s ease;
 }
-.project-card:hover .project-overlay {
+.project-card:hover .project-overlay,
+.project-overlay:focus-within {
     opacity: 1;
+    pointer-events: auto;
 }
 .overlay-btn {
     padding: 10px 24px;
@@ -1060,6 +1063,11 @@ header > *:nth-child(6) { animation-delay: 0.50s; }
 }
 .overlay-btn:hover {
     background: var(--accent2);
+}
+@media (hover: none) {
+    .slideshow-arrow {
+        opacity: 0.85;
+    }
 }
 .project-impact h2 { text-align: center; }
 
@@ -1617,6 +1625,7 @@ footer {
    RESPONSIVE — MOBILE
 ========================= */
 @media (max-width: 700px) {
+    html { overflow-x: hidden; }
     .talk-btn  { display: none !important; }
     .btn-cv    { display: none !important; }
     nav {
